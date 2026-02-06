@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Mon cœur 💌</title>
+<style>
+    body {
+        background: linear-gradient(135deg, #ffd1dc, #ffe6f0);
+        font-family: Arial, sans-serif;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        margin: 0;
+        overflow: hidden;
+    }
+
+    .card {
+        background: white;
+        padding: 30px;
+        border-radius: 20px;
+        text-align: center;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+        max-width: 350px;
+        width: 90%;
+        position: relative;
+    }
+
+    .question {
+        font-size: 22px;
+        font-weight: bold;
+        color: #e91e63;
+        margin: 20px 0;
+    }
+
+    .buttons {
+        margin-top: 25px;
+        position: relative;
+        height: 140px;
+    }
+
+    button {
+        padding: 12px 25px;
+        border-radius: 25px;
+        font-size: 16px;
+        cursor: pointer;
+        border: none;
+    }
+
+    .yes {
+        background: #ff4081;
+        color: white;
+    }
+
+    .no {
+        position: absolute;
+        border: 2px dashed #ff4081;
+        background: transparent;
+        color: #ff4081;
+        transition: left 0.15s, top 0.15s;
+    }
+</style>
+</head>
+<body>
+
+<div class="card">
+    <div>💌 Mon cœur...</div>
+    <div>J’ai une question super importante 🥺</div>
+
+    <div class="question">
+        Est-ce que tu veux être ma Valentine ?
+    </div>
+
+    <div class="buttons">
+        <button class="yes" onclick="alert('OUIIIII 💖😍')">Oui 💞</button>
+        <button class="no" id="noBtn">Non 😢</button>
+    </div>
+</div>
+
+<script>
+const noBtn = document.getElementById("noBtn");
+const container = document.querySelector(".buttons");
+
+function moveButton() {
+    const maxX = container.clientWidth - noBtn.offsetWidth;
+    const maxY = container.clientHeight - noBtn.offsetHeight;
+
+    const x = Math.random() * maxX;
+    const y = Math.random() * maxY;
+
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+}
+
+// Desktop (souris)
+noBtn.addEventListener("mouseenter", moveButton);
+
+// Mobile (tactile)
+noBtn.addEventListener("touchstart", (e) => {
+    e.preventDefault(); // empêche le clic
+    moveButton();
+});
+</script>
+
+</body>
+</html>
